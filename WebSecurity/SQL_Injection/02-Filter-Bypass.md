@@ -5,10 +5,7 @@
 | 문자 | 설명 |
 |---|---|
 | # | 주석처리 |
-| 키워드 필터링 (Keyword Filtering) | SQL 예약어 및 특정 문자열 제한 |
-| 공백 필터링 (Whitespace Filtering) | 공백 문자 제한 |
-| 대소문자 필터링 (Case Filtering) | 영문자의 대소문자 처리 방식 |
-| 인코딩 필터링 (Encoding Filtering) | 입력값의 인코딩 및 디코딩 처리 |
+
 
 ## 7. 참고 자료 (References)
 
