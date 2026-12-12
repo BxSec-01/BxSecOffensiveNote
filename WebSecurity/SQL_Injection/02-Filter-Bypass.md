@@ -9,8 +9,4 @@
 
 
 
-## 7. 참고 자료 (References)
-
-- OWASP 공식 문서
-- MySQL 공식 문서
-- 기타 기술 자료
+## 참고 자료 (References)
