@@ -14,28 +14,28 @@ SQL Injection(SQLi)의 근본적인 원인은 사용자 입력값과 SQL 구문�
 반대로 Prepared Statement(매개변수화된 쿼리)를 사용하면 SQL 구문과 사용자 입력값을 분리하여 이러한 위험을 줄일 수 있다.<br>
 
 ## 주요 유형 (Types)
-> Error-Based SQLi: 데이터베이스 오류 정보를 이용하는 공격
-> Union-Based SQLi: UNION 연산의 동작을 악용하는 공격
-> Boolean-Based Blind SQLi: 참 or 거짓에 따른 응답 차이를 이용하는 공격
-> Time-Based Blind SQLi: 응답 시간의 차이를 관찰하는 공격
-> Out-of-Band SQLi: 별도의 통신 경로를 통해 결과가 전달되는 공격<br>
+- Error-Based SQLi: 데이터베이스 오류 정보를 이용하는 공격
+- Union-Based SQLi: UNION 연산의 동작을 악용하는 공격
+- Boolean-Based Blind SQLi: 참 or 거짓에 따른 응답 차이를 이용하는 공격
+- Time-Based Blind SQLi: 응답 시간의 차이를 관찰하는 공격
+- Out-of-Band SQLi: 별도의 통신 경로를 통해 결과가 전달되는 공격<br>
 
 ## 보안 영향 (Security Impact)
-> 비인가 데이터 조회
-> 민감한 정보 노출
-> 데이터베이스 접근 권한 악용
-> 애플리케이션 및 데이터베이스의 보안 침해<br>
+- 비인가 데이터 조회
+- 민감한 정보 노출
+- 데이터베이스 접근 권한 악용
+- 애플리케이션 및 데이터베이스의 보안 침해<br>
 
 실제 영향은 데이터베이스 권한, 애플리케이션 구조 및 취약점의 조건에 따라 달라진다.
 
 ## 대응 방법 (Mitigation)
-> Prepared Statement 및 Prameterized Query 사용
-> 사용자 입력값 검증
-> 데이터베이스 계정의 최소 권한 원칙 적용
-> 데이터베이스 오류 정보의 외부 노출 제한
-> ORM 사용 시에도 안전하지 않은 Raw Query 사용 주의
+- Prepared Statement 및 Prameterized Query 사용
+- 사용자 입력값 검증
+- 데이터베이스 계정의 최소 권한 원칙 적용
+- 데이터베이스 오류 정보의 외부 노출 제한
+- ORM 사용 시에도 안전하지 않은 Raw Query 사용 주의
 
 # 참고 자료 (References)
-> [OWASP SQL Injection](https://community.owasp.org/attacks/SQL_Injection)
-> [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
-> [PortSwigger Web Security Academy - SQL Injection](https://portswigger.net/web-security/sql-injection)
+- [OWASP SQL Injection](https://community.owasp.org/attacks/SQL_Injection)
+- [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+- [PortSwigger Web Security Academy - SQL Injection](https://portswigger.net/web-security/sql-injection)
