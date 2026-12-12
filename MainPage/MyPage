@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bean's Offensive Security page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080a;
+    --panel:#0e0e11;
+    --line:#23232a;
+    --red:#ff3b4a;
+    --red-dim:#7a0f18;
+    --mint:#3ddbb0;
+    --text:#ececec;
+    --muted:#8b8b93;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans KR",sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(8,8,10,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1200px;margin:0 auto;height:64px;
+    display:flex;align-items:center;justify-content:center;gap:56px;
+  }
+  .nav-inner a{
+    font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;
+    letter-spacing:.25em;color:#d8d8d8;transition:color .2s;
+  }
+  .nav-inner a:hover{color:var(--red)}
+  .logo{
+    font-family:"Permanent Marker",cursive !important;
+    font-size:26px !important;letter-spacing:0 !important;color:#fff !important;
+  }
+  .logo span{color:var(--red)}
+
+  .subbar{border-bottom:1px solid var(--red-dim)}
+  .subbar-inner{
+    max-width:1200px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;gap:16px;font-size:14px;color:#cfcfcf;
+  }
+  .subbar-inner .tag{color:var(--red);font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.2em}
+  .subbar-inner .cta{
+    margin-left:auto;background:var(--red);color:#fff;
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.2em;
+    padding:10px 18px;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%);
+  }
+
+  .hero{
+    position:relative;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(ellipse 70% 90% at 15% 0%, rgba(140,10,22,.5), transparent 65%),
+      var(--bg);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);
+  }
+  .hero-inner{max-width:1200px;margin:0 auto;padding:56px 24px 0;position:relative;z-index:1}
+  .hero-top{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+
+  .stack{position:relative;width:150px;height:150px;flex-shrink:0;margin:10px 14px 10px 6px}
+  .stack .card{position:absolute;inset:0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .stack .c3{
+    background:#1a1a1f;transform:rotate(-5deg);
+    box-shadow:#FF4655 8px 8px 0 0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stack .c3 img{width:100%;height:100%;object-fit:cover;display:block}
+  .stack .c3 .fallback{
+    font-family:"Permanent Marker",cursive;font-size:64px;color:var(--red);
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:-1;
+  }
+
+  .name{
+    font-family:"Permanent Marker",cursive;font-size:clamp(64px,10vw,112px);
+    line-height:1;color:#f5f5f5;letter-spacing:.02em;
+    text-shadow:0 0 40px rgba(255,59,74,.15);
+  }
+  .hero-meta{margin-left:auto;display:flex;gap:12px;align-items:center}
+  .pill{
+    display:flex;align-items:center;gap:8px;border:1px solid #3a3a42;
+    padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:13px;color:#cfcfcf;
+  }
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+
+  .title-row{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
+  .title-row svg{width:64px;height:64px;flex-shrink:0}
+  .big{
+    font-family:"Bebas Neue",sans-serif;font-size:clamp(48px,7vw,80px);line-height:.95;letter-spacing:.01em;
+  }
+  .big .sep{color:#4a5a57}
+  .big .accent{color:var(--red)}
+  .rank{
+    margin-left:auto;display:flex;align-items:center;gap:12px;
+    font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.25em;color:#bdbdbd;
+  }
+  .rank .hex{
+    width:44px;height:48px;background:linear-gradient(160deg,#e8b38a,#7d4b2c);
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    display:flex;align-items:center;justify-content:center;color:#2a160a;font-weight:700;font-size:14px;letter-spacing:0;
+    position:relative;transition:transform .25s;
+  }
+  .rank .hex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .rank{transition:color .2s}
+  .rank:hover{color:#fff}
+  .rank:hover .hex{transform:scale(1.08)}
+  .rank .go{color:var(--red);font-family:"JetBrains Mono",monospace;font-size:16px;display:inline-block;transition:transform .2s}
+  .rank:hover .go{transform:translate(3px,-3px)}
+
+  .rank-id{font-family:"Bebas Neue",sans-serif;font-size:26px;letter-spacing:.06em;color:#f2f2f2;margin-top:4px;line-height:1}
+  .stats{
+    display:flex;gap:56px;flex-wrap:wrap;
+    margin-top:40px;padding:28px 0 34px;border-top:1px solid #2a1c1f;
+  }
+  .stat{display:flex;align-items:center;gap:14px}
+  .stat .ico{
+    width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+    border:1px solid #3a2a2d;background:#150b0d;
+  }
+  .stat .ico svg{width:24px;height:24px}
+  .stat small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.25em;color:var(--muted)}
+  .stat b{display:block;font-family:"Bebas Neue",sans-serif;font-size:36px;line-height:1;font-weight:400;margin-top:4px}
+
+  section.block{max-width:1200px;margin:0 auto;padding:64px 24px 0}
+  .label{
+    font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;color:#bdbdbd;
+    margin-bottom:18px;display:flex;align-items:center;gap:12px;
+  }
+  .label::before{content:"";width:6px;height:6px;background:var(--red)}
+  .label em{font-style:normal;color:var(--muted);letter-spacing:.1em}
+
+  .about{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:0;border:1px solid var(--line);
+  }
+  .about > div{padding:28px}
+  .about p{color:#cfcfcf;line-height:1.85;font-size:15px}
+  .about p + p{margin-top:12px}
+  .terminal{
+    background:#060607;border-left:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.9;color:#bdbdbd;
+  }
+  .terminal .p{color:var(--mint)}
+  .terminal .r{color:var(--red)}
+  .cursor{display:inline-block;width:8px;height:15px;background:var(--mint);vertical-align:middle;animation:pulse 1s steps(1) infinite}
+
+  .journey{
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);
+    border:1px solid var(--line);position:relative;
+    overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--red-dim) transparent;
+  }
+  .journey::-webkit-scrollbar{height:6px}
+  .journey::-webkit-scrollbar-thumb{background:var(--red-dim)}
+  .journey .step{scroll-snap-align:start}
+  .journey .step{padding:22px 20px 24px;border-right:1px solid var(--line);position:relative;transition:background .2s}
+  .journey .step:last-child{border-right:none}
+  .journey .step:hover{background:#110a0c}
+  .journey .bar{height:2px;background:linear-gradient(90deg,var(--red-dim),var(--red));margin:0 -20px 18px;position:relative}
+  .journey .bar::after{
+    content:"";position:absolute;left:20px;top:50%;width:10px;height:10px;transform:translate(0,-50%) rotate(45deg);
+    background:var(--bg);border:2px solid var(--red);
+  }
+  .journey .yr{font-family:"Bebas Neue",sans-serif;font-size:30px;line-height:1;color:var(--red)}
+  .journey h4{font-size:15px;margin-top:8px}
+  .journey p{word-break:keep-all;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6}
+  .journey .next .bar{background:linear-gradient(90deg,var(--red),var(--mint))}
+  .journey .next .bar::after{border-color:var(--mint);background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 1.6s infinite}
+  .journey .next .yr{color:var(--mint)}
+
+  .contact{
+    display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+    border:1px solid var(--line);padding:32px;
+    background:radial-gradient(ellipse 60% 120% at 0% 50%,rgba(120,8,20,.35),transparent 70%);
+  }
+  .contact h2{font-family:"Bebas Neue",sans-serif;font-size:56px;font-weight:400;line-height:1}
+  .contact h2 span{color:var(--red)}
+  .links{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+  .links a{
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.2em;
+    padding:12px 18px;border:1px solid #3a3a42;transition:all .2s;
+  }
+  .links a:hover{border-color:var(--red);color:var(--red)}
+  .links a.primary{background:var(--mint);color:#062019;border-color:var(--mint)}
+  .links a.primary:hover{background:#5fe9c4;color:#062019}
+
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#0e0e11;border:1px solid var(--mint);color:var(--text);
+    font-family:"JetBrains Mono",monospace;font-size:13px;padding:12px 18px;z-index:100;
+    transition:opacity .25s,transform .25s;
+  }
+  .toast b{color:var(--mint);font-weight:700}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  footer{
+    max-width:1200px;margin:64px auto 0;padding:28px 24px 40px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);
+  }
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+  .reveal.on{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .nav-inner{gap:22px;overflow-x:auto;justify-content:flex-start;padding:0 20px}
+    .hero-meta,.rank{margin-left:0}
+    .about{grid-template-columns:1fr}
+    .terminal{border-left:none;border-top:1px solid var(--line)}
+    .journey{grid-auto-flow:row;grid-template-columns:1fr;overflow-x:visible}
+    .journey .step{border-right:none;border-bottom:1px solid var(--line)}
+    .links{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#about">ABOUT</a>
+    <a href="#journey">JOURNEY</a>
+    <a href="#top" class="logo">B<span>/</span></a>
+    <a href="https://github.com/cyberbe4n-cmy" target="_blank">GITHUB</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<div class="subbar">
+  <div class="subbar-inner">
+    <span class="tag">WHOAMI</span>
+    <span>오펜시브 보안을 좋아하는 Bean의 페이지예요.</span>
+    <a class="cta" href="#contact">CONTACT ME</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="stack">
+        <div class="card c3">
+          <img src="profile.png" alt="profile" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='profile.jpg'}else{this.remove()}">
+          <span class="fallback">B</span>
+        </div>
+      </div>
+      <h1 class="name">BxSec</h1>
+      <div class="hero-meta">
+        <div class="pill"><span class="dot"></span>OPEN TO WORK</div>
+        <div class="pill">SEOUL · KR</div>
+      </div>
+    </div>
+
+    <div class="title-row">
+      <!-- shield logo -->
+      <svg viewBox="0 0 64 64" fill="none">
+        <path d="M32 4 L56 13 V31 C56 45 46 55 32 60 C18 55 8 45 8 31 V13 Z" stroke="#f2f2f2" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M22 30 L30 38 L44 22" stroke="#ff3b4a" stroke-width="4.5" stroke-linecap="square"/>
+      </svg>
+      <div class="big">OFFENSIVE SECURITY</div>
+      <a class="rank" href="https://dreamhack.io/users/89766" target="_blank" title="Dreamhack 프로필 보기">
+        <div class="hex"><span>D</span><img src="profile.png" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='profile.jpg'}else{this.remove()}"></div>
+        <div>
+          <div>DREAMHACK · LV.16</div>
+          <div class="rank-id">BxSec <span class="go">↗</span></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff3b4a" stroke-width="2"><path d="M12 2 L21 7 V17 L12 22 L3 17 V7 Z"/><path d="M12 7 V17 M7 12 H17" stroke="#3ddbb0"/></svg>
+        </div>
+        <div><small>FOCUS</small><b>WEB HACKING</b></div>
+      </div>
+      <div class="stat">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3ddbb0" stroke-width="2"><path d="M3 5 H10 C11 5 12 6 12 7 V20 C12 19 11 18 10 18 H3 Z M21 5 H14 C13 5 12 6 12 7 V20 C12 19 13 18 14 18 H21 Z"/><path d="M15 9 H18 M15 12 H18" stroke="#ff3b4a"/></svg>
+        </div>
+        <div><small>NOW STUDYING</small><b>REVERSING</b></div>
+      </div>
+      <div class="stat">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f2f2f2" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15.5 14" stroke="#ff3b4a"/></svg>
+        </div>
+        <div><small>SINCE</small><b>2026</b></div>
+      </div>
+      <div class="stat">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff3b4a" stroke-width="2"><path d="M5 21 V4 H17 L15 8 L17 12 H5"/></svg>
+        </div>
+        <div><small>CTFS PLAYED</small><b>1+</b></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="block reveal" id="about">
+  <div class="label">ABOUT <em>// 소개</em></div>
+  <div class="about">
+    <div>
+      <p>안녕하세요, <b>BxSec</b>입니다.</p>
+      <p>공격자의 시선으로 웹을 바라보는 오펜시브 보안을 공부하고 있어요.
+      <br>직접 공격해 보고, 그 과정을 기록합니다.</p>
+    </div>
+    <div class="terminal">
+      <div><span class="p">bxsec@sec</span>:<span class="r">~</span>$ whoami</div>
+      <div>bxsec — dev(2025) → security(2026)</div>
+      <div><span class="p">bxsec@sec</span>:<span class="r">~</span>$ cat interests.txt</div>
+      <div>web · ctf · bug bounty · reversing</div>
+      <div><span class="p">bxsec@sec</span>:<span class="r">~</span>$ cat now.txt</div>
+      <div>Dreamhack 워게임 풀이 중</div>
+      <div><span class="p">bxsec@sec</span>:<span class="r">~</span>$ <span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="journey">
+  <div class="label">JOURNEY <em>// 걸어온 길</em></div>
+  <div class="journey" id="journey-list"></div>
+</section>
+
+<section class="block reveal" id="contact">
+  <div class="contact">
+    <h2>LET'S <span>HACK</span><br>TOGETHER.</h2>
+    <div class="links">
+      <a class="primary copy-email" href="#" data-email="cyber.secbe4n@gmail.com">EMAIL</a>
+      <a href="https://github.com/cyberbe4n-cmy" target="_blank">GITHUB</a>
+      <a href="https://dreamhack.io/users/89766" target="_blank">DREAMHACK</a>
+      <a href="https://www.instagram.com/bxsec._.01" target="_blank">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 BXSEC</span>
+  <span>// stay curious, stay legal</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const JOURNEY = [
+    { year: "2025", title: "프로그래밍 입문", desc: "처음으로 코드를 짜기 시작했어요." },
+    { year: "2026", title: "보안 입문",       desc: "만드는 것보다 깨뜨리는 쪽에 빠져 보안 공부를 시작했어요." },
+    { year: "2026", title: "웹 해킹",         desc: "Dreamhack 워게임으로 웹 취약점을 하나씩 직접 풀어봤어요." },
+    { year: "2026", title: "Offensive Note",  desc: "공부한 웹 보안 개념과 풀이를 정리해서 작성했어요." },
+    { year: "2026", title: "First CTF",       desc: "첫 CTF에 참여해봤어요." },
+    // { year: "2027", title: "example", desc: "example" },
+    { year: "NEXT", title: "다음 목표",       desc: "버그바운티 참여와 CTF TOP 10 진입이 목표예요." },
+  ];
+
+  const list = document.getElementById('journey-list');
+  JOURNEY.forEach(({ year, title, desc }) => {
+    const el = document.createElement('div');
+    el.className = 'step' + (year === 'NEXT' ? ' next' : '');
+    el.innerHTML = '<div class="bar"></div><div class="yr"></div><h4></h4><p></p>';
+    el.querySelector('.yr').textContent = year;
+    el.querySelector('h4').textContent = title;
+    el.querySelector('p').textContent = desc;
+    list.appendChild(el);
+  });
+
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    toast.innerHTML = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+  document.querySelectorAll('.copy-email').forEach(btn => {
+    btn.addEventListener('click', async e => {
+      e.preventDefault();
+      const email = btn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const t = document.createElement('textarea');
+        t.value = email; document.body.appendChild(t); t.select();
+        document.execCommand('copy'); t.remove();
+      }
+      showToast('<b>COPIED</b> &nbsp;' + email);
+    });
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    e.target.classList.toggle('on', e.isIntersecting);
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
